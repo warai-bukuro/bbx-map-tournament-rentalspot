@@ -1,5 +1,6 @@
 import type { RentalSpot } from '../types';
-import { RENTAL_CHAIN_LABELS, RENTAL_CHAIN_COLORS } from '../types';
+import { RENTAL_CHAIN_LABELS } from '../constants/labels';
+import { RENTAL_CHAIN_COLORS } from '../constants/colors';
 
 interface Props {
   spots: RentalSpot[];

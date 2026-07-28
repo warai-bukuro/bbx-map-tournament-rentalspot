@@ -2,7 +2,7 @@
 // https://msearch.gsi.go.jp/address-search/AddressSearch?q={address}
 // レスポンス: GeoJSON Feature[]、coordinates は [lng, lat] の順
 const GSI_BASE = 'https://msearch.gsi.go.jp/address-search/AddressSearch';
-const CACHE_KEY = 'bbx_geocode_cache_v3';
+import { GEOCODE_CACHE_KEY } from '../constants/cacheKeys';
 
 /**
  * ジオコーディング前に住所から余分な情報を除去する。
@@ -29,14 +29,14 @@ interface GsiFeature {
 
 function loadCache(): Record<string, LatLng> {
   try {
-    return JSON.parse(localStorage.getItem(CACHE_KEY) ?? '{}');
+    return JSON.parse(localStorage.getItem(GEOCODE_CACHE_KEY) ?? '{}');
   } catch {
     return {};
   }
 }
 
 function saveCache(cache: Record<string, LatLng>) {
-  localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+  localStorage.setItem(GEOCODE_CACHE_KEY, JSON.stringify(cache));
 }
 
 export function isCachedAddresses(addresses: string[]): boolean {

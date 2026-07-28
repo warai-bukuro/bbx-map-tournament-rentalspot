@@ -1,5 +1,6 @@
 import type { AgeCategory, TournamentGrade, RentalChain } from '../types';
-import { AGE_CATEGORY_LABELS, GRADE_LABELS, GRADE_COLORS, RENTAL_CHAIN_LABELS, RENTAL_CHAIN_COLORS } from '../types';
+import { AGE_CATEGORY_LABELS, GRADE_LABELS, RENTAL_CHAIN_LABELS } from '../constants/labels';
+import { GRADE_COLORS, RENTAL_CHAIN_COLORS } from '../constants/colors';
 
 const ALL_GRADES: TournamentGrade[] = ['G3', 'G2', 'G1', 'S1', 'other'];
 const ALL_AGES: AgeCategory[] = ['open', 'regular'];

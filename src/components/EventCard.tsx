@@ -1,5 +1,5 @@
 import type { TournamentEvent } from '../types';
-import { getBadgeLabel, getBadgeColor } from '../types';
+import { getBadgeLabel, getBadgeColor } from '../utils/mappers';
 import { formatDate } from '../utils/date';
 
 interface Props {

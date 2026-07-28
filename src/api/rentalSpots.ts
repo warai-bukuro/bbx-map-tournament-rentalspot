@@ -1,9 +1,9 @@
 import type { RentalSpot, RentalSpotsData, RentalChain } from '../types';
-import { RENTAL_CHAIN_LABELS, extractPrefecture } from '../types';
-import { geocodeAddresses, isCachedAddresses } from '../utils/geocode';
+import { RENTAL_CHAIN_LABELS } from '../constants/labels';
+import { extractPrefecture } from '../utils/mappers';
+import { geocodeAddresses } from '../utils/geocode';
+import { RENTAL_CACHE_KEY } from '../constants/cacheKeys';
 import rawRentalSpotsData from '../data/rentalSpots.json';
-
-const CACHE_KEY = 'bbx_rental_spots_cache_v2';
 const CACHE_TTL = 24 * 60 * 60 * 1000;
 
 interface CacheEntry {
@@ -13,11 +13,11 @@ interface CacheEntry {
 
 function loadCache(): CacheEntry | null {
   try {
-    const raw = localStorage.getItem(CACHE_KEY);
+    const raw = localStorage.getItem(RENTAL_CACHE_KEY);
     if (!raw) return null;
     const entry: CacheEntry = JSON.parse(raw);
     if (Date.now() - entry.fetchedAt < CACHE_TTL) return entry;
-    localStorage.removeItem(CACHE_KEY);
+    localStorage.removeItem(RENTAL_CACHE_KEY);
     return null;
   } catch {
     return null;
@@ -27,7 +27,7 @@ function loadCache(): CacheEntry | null {
 function saveCache(data: RentalSpotsData): void {
   try {
     const entry: CacheEntry = { fetchedAt: Date.now(), data };
-    localStorage.setItem(CACHE_KEY, JSON.stringify(entry));
+    localStorage.setItem(RENTAL_CACHE_KEY, JSON.stringify(entry));
   } catch {
   }
 }
@@ -63,30 +63,13 @@ export async function fetchRentalSpots(
     .map(s => s.address);
 
   if (needGeocode.length > 0) {
-    const allCached = isCachedAddresses(needGeocode);
-    if (!allCached) {
-      // ジオコーディング実行
-      const coords = await geocodeAddresses(needGeocode, onProgress, onAddressResolved);
-      // 結果を反映
-      for (const spot of data.spots) {
-        if (spot.lat === null || spot.lng === null) {
-          const latlng = coords[spot.address];
-          if (latlng) {
-            spot.lat = latlng.lat;
-            spot.lng = latlng.lng;
-          }
-        }
-      }
-    } else {
-      // キャッシュから即座に復元
-      const coords = await geocodeAddresses(needGeocode, onProgress, onAddressResolved);
-      for (const spot of data.spots) {
-        if (spot.lat === null || spot.lng === null) {
-          const latlng = coords[spot.address];
-          if (latlng) {
-            spot.lat = latlng.lat;
-            spot.lng = latlng.lng;
-          }
+    const coords = await geocodeAddresses(needGeocode, onProgress, onAddressResolved);
+    for (const spot of data.spots) {
+      if (spot.lat === null || spot.lng === null) {
+        const latlng = coords[spot.address];
+        if (latlng) {
+          spot.lat = latlng.lat;
+          spot.lng = latlng.lng;
         }
       }
     }

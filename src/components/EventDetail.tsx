@@ -1,5 +1,5 @@
 import type { TournamentEvent } from '../types';
-import { getBadgeLabel, getBadgeColor } from '../types';
+import { getBadgeLabel, getBadgeColor } from '../utils/mappers';
 import { formatDate, formatTime } from '../utils/date';
 import { linkify } from '../utils/linkify';
 
